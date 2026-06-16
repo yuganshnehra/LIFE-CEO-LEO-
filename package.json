@@ -1,0 +1,75 @@
+{
+  "name": "life-ceo",
+  "version": "1.0.0",
+  "description": "Your AI-Powered Personal Assistant — OpenClaw Alternative",
+  "type": "module",
+  "main": "main/main.js",
+  "bin": {
+    "lifeceo": "./src/cli/index.js"
+  },
+  "scripts": {
+    "gateway": "node src/index.js",
+    "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "dev:gateway": "node --watch src/index.js",
+    "build": "vite build && electron-builder",
+    "start": "electron .",
+    "doctor": "node src/cli/index.js doctor",
+    "status": "node src/cli/index.js status",
+    "postinstall": "npx electron-rebuild -f -w better-sqlite3"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "better-sqlite3": "^11.7.0",
+    "dotenv": "^16.4.7",
+    "lucide-react": "^0.460.0",
+    "node-cron": "^3.0.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "ws": "^8.20.0",
+    "yaml": "^2.8.4",
+    "zustand": "^5.0.2"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "^0.32.0",
+    "@slack/bolt": "^4.1.0",
+    "discord.js": "^14.16.0",
+    "grammy": "^1.30.0",
+    "openai": "^4.70.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "electron-rebuild": "^3.2.9",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16",
+    "vite": "^6.0.3",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.lifeceo.app",
+    "productName": "Life CEO",
+    "files": [
+      "main/**/*",
+      "ai/**/*",
+      "shared/**/*",
+      "src/**/*",
+      "dist/renderer/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+# Life CEO Configuration
+# See docs for all options: https://github.com/your-repo/life-ceo
+
+gateway:
+  host: "127.0.0.1"
+  port: 18789
+  auth:
+    mode: "token"
+    # token is auto-generated if empty, or set LIFECEO_AUTH_TOKEN env var
+
+providers:
+  default: "gemini"
+  # API keys are loaded from .env file:
+  #   GEMINI_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY
+
+agent:
+  name: "Life CEO"
+  personality: "balanced"
+  soulPath: "./SOUL.md"
+
+channels:
+  telegram:
+    enabled: false
+    # Set TELEGRAM_BOT_TOKEN in .env
+  discord:
+    enabled: false
+    # Set DISCORD_BOT_TOKEN in .env
+  slack:
+    enabled: false
+    # Set SLACK_BOT_TOKEN and SLACK_APP_TOKEN in .env
+  webchat:
+    enabled: true
+
+tools:
+  profile: "full"
+  exec:
+    enabled: true
+    requireApproval: true
+
+sessions:
+  maxHistoryMessages: 100
+  memoryEnabled: true
+
+logging:
+  level: "info"
